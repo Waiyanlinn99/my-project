@@ -1,0 +1,26 @@
+@extends('layout')
+
+@section('layout')
+  
+  <form method="post" action="/employees/{{ $employee->id }}">
+    @csrf 
+    @method('PUT')
+    <div class="form-group">
+    <label for="formGroupExampleInput">Enter Employee Name</label>
+    <input type="text" class="form-control" name="name" placeholder="{{ $employee->name }}">
+    </div>
+    <div class="form-group">
+    <label for="formGroupExampleInput2">Enter Password</label>
+    <input type="text" class="form-control" name="password" placeholder="{{ $employee->password }}">
+    </div>
+    <div class="form-group">
+    <label for="formGroupExampleInput2">Enter ID</label>
+    <input type="text" class="form-control" name="id" placeholder="{{ $employee->id }}">
+    </div>
+    <div class="form-group">
+    <label for="formGroupExampleInput2">Enter role</label>
+    <input type="text" class="form-control" name="role" placeholder="{{ $employee->role }}">
+    </div>
+  <button type="submit">Submit</button>
+</form>
+@endsection
