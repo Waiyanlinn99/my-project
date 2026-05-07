@@ -17,9 +17,9 @@
         <tr>
             <td></td>
             <td></td>
-            <td></td>
+            <td style="padding: 10px;"><a href="/showtime">Check-In/Out History</a></td>
             <td style="padding: 10px;"><a href="/employees">Back</a></td>
         </tr>
-    </table>
+
     
 @endsection

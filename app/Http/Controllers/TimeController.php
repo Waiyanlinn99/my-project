@@ -38,15 +38,13 @@ class TimeController extends Controller
         
     }
 
-    public function time(Request $request){
-        $data = new employees();
-        $data->id = $request->id;
-        $data->name = $request->name;
-        $data->password = $request->password;
-        echo $request->id . "and " . $request->name;
-
-        return view('test',compact('data'));
+    public function showtime(){
+        $id = session('id');
+        echo $id;
+        $data = Time::where('employeenumber', $id)->get();
+        return view('showtime',compact('data'));
     }
+    
     public function checkin(){
         $username = session('name');
         $id = session('id');

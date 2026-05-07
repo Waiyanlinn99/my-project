@@ -51,6 +51,8 @@ class EmployeeController extends Controller
     public function show(string $id)
     {
         $employee = employees::findOrFail($id);
+        session([
+                'id' => $id, ]);
         return view('show',compact('employee'));
 
     }

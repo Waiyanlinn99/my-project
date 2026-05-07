@@ -22,7 +22,7 @@ Route::get('/checkin',[TimeController::class,'checkin']);
  Route::get('/home',[TimeController::class,'test']);
  Route::post('/valid',[TimeController::class,'validate']);
 
-Route::get('/time',[TimeController::class,'time']);
+Route::get('/showtime',[TimeController::class,'showtime']);
 Route::post('/checkin',[TimeController::class,'checkin']);
 Route::post('/checkout',[TimeController::class,'checkout']);
 

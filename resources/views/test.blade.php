@@ -2,9 +2,6 @@
 
 @section('layout')
 
-<p>{{ $user->id }}</p>
-<p>{{ $user->name }}</p>
-
 <form action="/checkin" method="post">
     @csrf
     <button>Checkin</button>
@@ -13,5 +10,7 @@
     @csrf
     <button>Checkout</button>
 </form>
+
+<a href="/showtime" class="btn btn-primary">Check-In/Out History</a>
 
 @endsection
