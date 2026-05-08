@@ -27,6 +27,18 @@
         @endforeach
             <tr>
             <td style="padding: 10px; border: 1px solid black;"><a href="employees/create">Create Account</a></td>
+            <td style="padding: 10px; border: 1px solid black;">
+            <form action="/checkin" method="post">
+                @csrf
+                <button>CheckIn</button>
+            </form>
+            </td>
+            <td style="padding: 10px; border: 1px solid black;">
+            <form action="/checkout" method="post">
+                @csrf
+                <button>Checkout</button>
+            </form>
+            </td>
             </tr>
     </table>
 @endsection

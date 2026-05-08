@@ -1,6 +1,8 @@
 @extends('layout')
 
 @section('layout')
+    <br>
+    <br>
     <table style="margin: 0 auto; border-collapse: collapse; color: black;">
         <tr>
         <th style="padding: 10px; border: 1px solid black;">Employee ID</th>

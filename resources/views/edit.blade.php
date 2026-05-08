@@ -1,6 +1,8 @@
 @extends('layout')
 
 @section('layout')
+
+  <a href="/employees" class="btn btn-primary">Back</a>
   
   <form method="post" action="/employees/{{ $employee->id }}">
     @csrf 

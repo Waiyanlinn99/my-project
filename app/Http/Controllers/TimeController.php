@@ -14,7 +14,7 @@ class TimeController extends Controller
     public function validate(Request $request)
     {
         $user = DB::table('employees')
-            ->where('id', $request->id)
+            ->where('id', $request->id )
             ->first();
 
         if (!$user) {
@@ -22,25 +22,30 @@ class TimeController extends Controller
         }
 
         if ($user->name === $request->name &&
-            $request->password == $user->password){
+            $request->password == $user->password ){
 
             if($user->role == 'Admin') {
                   session([
                 'id' => $request->id,
-            'name' => $request->name ]);
+            'name' => $request->name,
+            'password' => $request->password,
+            'role' => 'Admin' ]);
                 return redirect('/employees');
             } else {
             session([
             'id' => $request->id,
-            'name' => $request->name ]);    
+            'name' => $request->name,
+            'password' => $request->password,
+            'role' => 'Employee' ]);    
             return view('test',compact('user'));}
         } else echo"Try again!";  
         
     }
 
     public function showtime(){
+        $username = session('name');
         $id = session('id');
-        echo $id;
+        $password = session('password');
         $data = Time::where('employeenumber', $id)->get();
         return view('showtime',compact('data'));
     }
@@ -48,20 +53,22 @@ class TimeController extends Controller
     public function checkin(){
         $username = session('name');
         $id = session('id');
+        $password = session('password');
         DB::table('time')->insert([
         'employeenumber' =>$id,
         'name' =>$username,
         'checkin' => now('Asia/Bangkok'),
-        'checkout' => now(),
+        'checkout' => now('Asia/Bangkok'),
         ]);
-    echo "checkin successfully!";
-    return view('checkin');
+        echo "checkin successfully!";
+        return view('checkin');
        
         
     }
     public function checkout(){
         $username = session('name');
         $id = session('id');
+        $password = session('password');
         $time = DB::table('time')
     ->where('employeenumber', $id)
     ->orderBy('checkin', 'desc')
@@ -72,6 +79,7 @@ class TimeController extends Controller
     'checkout' => now('Asia/Bangkok')
     ]);
     echo "checkout successfully!";
+    return view('checkin');
     }
 }
     
