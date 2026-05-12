@@ -46,7 +46,7 @@ class TimeController extends Controller
         $username = session('name');
         $id = session('id');
         $password = session('password');
-        $data = Time::where('employeenumber', $id)->get();
+        $data = Time::where('employeenumber', $id)->orderBy('id','desc')->get();
         return view('showtime',compact('data'));
     }
     
@@ -61,10 +61,9 @@ class TimeController extends Controller
         'checkout' => now('Asia/Bangkok'),
         ]);
         echo "checkin successfully!";
-        return view('checkin');
-       
-        
+        return view('checkin');   
     }
+
     public function checkout(){
         $username = session('name');
         $id = session('id');
@@ -80,6 +79,55 @@ class TimeController extends Controller
     ]);
     echo "checkout successfully!";
     return view('checkin');
+    }
+
+    public function showprofile(Request $request){
+
+       
+        $buffer=$request->profile;
+        return view('showprofile',compact('buffer'));
+    }
+    public function latetime(){
+        $username = session('name');
+        $id = session('id');
+        $password = session('password');
+        $data = Time::where('employeenumber', $id)->whereTime('checkin','>', '08:30:00' )->orderBy('id','desc')->get();
+        return view('latetime',compact('data'));   
+    }
+
+    public function earlyout(){
+        $username = session('name');
+        $id = session('id');
+        $password = session('password');
+        $data = Time::where('employeenumber', $id)->whereTime('checkout','<', '17:30:00' )->orderBy('id','desc')->get();
+        return view('earlyout',compact('data'));   
+    }
+    public function edittime($timeid){
+        $username = session('name');
+        $id = session('id');
+        $password = session('password');
+        $data = Time::where('id', $timeid)->first();
+
+        return view('edittime',compact('data')); 
+         
+    }
+
+    public function updatetime(Request $request,$timeid){
+        $username = session('name');
+        $id = session('id');
+        $password = session('password');
+        DB::table('time')
+    ->where('id', $timeid)
+    ->update([
+    'checkin' => $request->updatecheckin,
+    'checkout'=> $request->updatecheckout
+    ]);
+        return redirect('/showtime');
+         
+    }
+
+    public function addtime(){
+        return view('addtime');
     }
 }
     

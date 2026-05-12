@@ -48,11 +48,9 @@ class EmployeeController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(employees $employee)
     {
-        $employee = employees::findOrFail($id);
-        session([
-                'id' => $id, ]);
+        
         return view('show',compact('employee'));
 
     }
@@ -60,18 +58,16 @@ class EmployeeController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(employees $employee)
     {
-        $employee = employees::findOrFail($id);
         return view('edit',compact('employee'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, employees $employee)
     {
-        $employee = employees::findOrFail($id);
         $employee->id = $request->id;
         $employee->name = $request->name;
         $employee->password = $request->password;
@@ -87,9 +83,9 @@ class EmployeeController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(employees $employee)
     {
-        employees::findOrFail($id)->delete();
+        $employee->delete();
         return redirect('/employees');
     }
 

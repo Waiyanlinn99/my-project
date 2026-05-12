@@ -19,6 +19,7 @@ return new class extends Migration
             $table->date('estartdate')->nullable();
             $table->date('created_at')->nullable();
             $table->date('updated_at')->nullable();
+            $table->string('profile')->nullable();
 
         });
     }

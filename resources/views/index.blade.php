@@ -9,7 +9,7 @@
         height="100"
         class="square-shaped">
   </div>
-  <form method="post" action="/valid">
+  <form method="post" action="{{ route('validation') }}">
     @csrf
     <div class="form-group">
       <label for="EmployeeCode">Employee Code</label>
