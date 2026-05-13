@@ -1,7 +1,10 @@
 @extends('layout')
 
 @section('layout')
-   <a href="/addtime">Add checkin-out time</a>
+    @if (session('role')== 'Admin')
+      <a href="/addtime"    style=" float: right; padding: 10px 20px; background-color: green; color: white; text-decoration: none;border-radius: 5px;">Add new record</a>  
+    @endif
+   
    </table>
 
         <table style="margin: 0 auto; border-collapse: collapse; color: black;">

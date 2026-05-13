@@ -32,6 +32,7 @@ Route::get('/edittime/{timeid}',[TimeController::class,'edittime']);
 Route::get('/updatetime/{timeid}',[TimeController::class,'updatetime']);
 
 Route::get('/addtime',[TimeController::class,'addtime']);
+Route::post('/storetime',[TimeController::class,'storetime']);
 
 Route::get('/test',function(){
     return view('testprofile');

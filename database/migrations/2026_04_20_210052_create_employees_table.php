@@ -16,10 +16,11 @@ return new class extends Migration
             $table->string('name');
             $table->string('password');
             $table->string('role');
+            $table->string('profile')->nullable();
             $table->date('estartdate')->nullable();
             $table->date('created_at')->nullable();
             $table->date('updated_at')->nullable();
-            $table->string('profile')->nullable();
+            
 
         });
     }

@@ -46,7 +46,14 @@ class TimeController extends Controller
         $username = session('name');
         $id = session('id');
         $password = session('password');
+        $role=session('role');
+        if($role == 'Admin'){
+            $data = DB::table('time')
+            ->orderBy('id','desc')
+            ->get();
+        } else {
         $data = Time::where('employeenumber', $id)->orderBy('id','desc')->get();
+        }
         return view('showtime',compact('data'));
     }
     
@@ -127,7 +134,19 @@ class TimeController extends Controller
     }
 
     public function addtime(){
+
         return view('addtime');
+       
+    }
+    public function storetime(Request $request){
+        $buffer= new Time();
+        $buffer->employeenumber= $request->enumber;
+        $buffer->name= $request->ename;
+        $buffer->checkin= $request->checkintime;
+        $buffer->checkout= $request->checkouttime;
+        $buffer->save();
+        return redirect('/showtime');
+       
     }
 }
     
