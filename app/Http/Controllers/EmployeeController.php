@@ -32,6 +32,7 @@ class EmployeeController extends Controller
      */
     public function store(Request $request)
     {   
+        $path = $request->file('profile')->store('Images', 'public');
         $data = New employees();
         
         $data->id = $request->id;
@@ -41,6 +42,7 @@ class EmployeeController extends Controller
         $data->estartdate = now();
         $data->created_at = now();
         $data->updated_at = now();
+        $data->profile =$path;
         $data->save();
         return redirect('/employees');
     }
@@ -68,10 +70,12 @@ class EmployeeController extends Controller
      */
     public function update(Request $request, employees $employee)
     {
+        $path = $request->file('profile')->store('Images', 'public');
         $employee->id = $request->id;
         $employee->name = $request->name;
         $employee->password = $request->password;
         $employee->role = $request->role;
+        $employee->profile=$path;
         $employee->estartdate = now();
         $employee->created_at = now();
         $employee->updated_at = now();
@@ -85,29 +89,8 @@ class EmployeeController extends Controller
      */
     public function destroy(employees $employee)
     {
-        $employee->delete();
+        $employee->truncate();
         return redirect('/employees');
     }
 
-    public function checkin( )
-    {
-       return view('check');
-    }
-
-    public function checkout( )
-    {
-       
-    }
-
-    public function valid(Request $request)
-    {
-       $employee = employees::findOrFail($request->id);
-        $Emp = New employees();
-        $Emp->username = $request->username;
-        $Emp->code = $request->code;
-        $Emp->password = $request->password;
-
-        return view('valid',compact('Emp'));
-
-    }
 }

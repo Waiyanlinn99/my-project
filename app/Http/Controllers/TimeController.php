@@ -17,6 +17,7 @@ class TimeController extends Controller
             ->where('id', $request->id )
             ->first();
 
+
         if (!$user) {
             return "User not found!";
         }
@@ -29,6 +30,7 @@ class TimeController extends Controller
                 'id' => $request->id,
             'name' => $request->name,
             'password' => $request->password,
+            'profile' =>$user->profile,
             'role' => 'Admin' ]);
                 return redirect('/employees');
             } else {
@@ -36,6 +38,7 @@ class TimeController extends Controller
             'id' => $request->id,
             'name' => $request->name,
             'password' => $request->password,
+            'profile' =>$user->profile,
             'role' => 'Employee' ]);    
             return view('test',compact('user'));}
         } else echo"Try again!";  

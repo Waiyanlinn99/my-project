@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\EmployeeController;
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\TimeController;
 use Illuminate\Support\Facades\Route;
 
@@ -11,9 +12,9 @@ Route::get('/', function () {
 
 Route::get('/checkin',[TimeController::class,'checkin']);
 
-// Route::get('/time', function () {
-//     return ['time' => now('Asia/Bangkok')->format('H:i:s d/m/Y')];
-// });
+Route::get('/testing', function () {
+    return view('testing');
+});
 
 // Route::get('/time', function () {
 //     return view('time', ['intime' => now('Asia/Bangkok')->format('H:i:s d/m/Y')]);
@@ -34,20 +35,9 @@ Route::get('/updatetime/{timeid}',[TimeController::class,'updatetime']);
 Route::get('/addtime',[TimeController::class,'addtime']);
 Route::post('/storetime',[TimeController::class,'storetime']);
 
-Route::get('/test',function(){
-    return view('testprofile');
-});
+Route::post('/addprofile',[ProfileController::class,'addprofile']);
 
-Route::get('/images',function ($file) {
-
-    $path = 'C:\Users\Wai Yan\OneDrive\Pictures\Screenshots' . $file;
-
-    if (!file_exists($path)) {
-        echo "photo not found";
-    }
-
-    return response()->file($path);
-});
+Route::get('/showprofile',[ProfileController::class,'showprofile']);
 
 
 

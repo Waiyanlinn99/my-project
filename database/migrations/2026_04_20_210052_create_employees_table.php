@@ -20,6 +20,7 @@ return new class extends Migration
             $table->date('estartdate')->nullable();
             $table->date('created_at')->nullable();
             $table->date('updated_at')->nullable();
+            $table->decimal('salary', 8, 2)->nullable();
             
 
         });

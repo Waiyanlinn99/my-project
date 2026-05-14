@@ -4,7 +4,7 @@
 
   <a href="/employees" class="btn btn-primary">Back</a>
   
-  <form method="post" action="/employees/{{ $employee->id }}">
+  <form method="post" action="/employees/{{ $employee->id }}" enctype="multipart/form-data">
     @csrf 
     @method('PUT')
     <div class="form-group">
@@ -22,6 +22,10 @@
     <div class="form-group">
     <label for="formGroupExampleInput2">Enter role</label>
     <input type="text" class="form-control" name="role" placeholder="{{ $employee->role }}">
+    </div>
+    <div class="form-group">
+    <label for="formGroupExampleInput2">Enter profile</label>
+    <input type="file" class="form-control" name="profile" placeholder="">
     </div>
   <button type="submit">Submit</button>
 </form>
