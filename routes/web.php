@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\SalaryController;
 use App\Http\Controllers\TimeController;
 use Illuminate\Support\Facades\Route;
 
@@ -40,7 +41,8 @@ Route::post('/addprofile',[ProfileController::class,'addprofile']);
 Route::get('/showprofile',[ProfileController::class,'showprofile']);
 
 
-
+Route::resource('salarys', SalaryController::class);
+Route::post('/salarys/explaination',[SalaryController::class,'explaination']);
 
 
 
