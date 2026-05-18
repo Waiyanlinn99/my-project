@@ -27,6 +27,7 @@
         @endforeach
             <tr>
             <td style="padding: 10px; border: 1px solid black;"><a href="employees/create">Create Account</a></td>
+            <td style="padding: 10px; border: 1px solid black;"><a href="/salarys">Check Salary</a></td>
             <td style="padding: 10px; border: 1px solid black;">
             <form action="/checkin" method="post">
                 @csrf
@@ -39,6 +40,7 @@
                 <button>Checkout</button>
             </form>
             </td>
+
             </tr>
     </table>
 @endsection

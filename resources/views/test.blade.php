@@ -12,5 +12,6 @@
 </form>
 
 <a href="/showtime" class="btn btn-primary">Check-In/Out History</a>
+<a href="/salarys" class="btn btn-success">Check Salary</a>
 
 @endsection

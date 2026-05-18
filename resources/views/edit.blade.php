@@ -4,7 +4,7 @@
 
   <a href="/employees" class="btn btn-primary">Back</a>
   
-  <form method="post" action="/employees/{{ $employee->id }}" enctype="multipart/form-data">
+<form method="post" action="/employees/{{ $employee->id }}" enctype="multipart/form-data">
     @csrf 
     @method('PUT')
     <div class="form-group">

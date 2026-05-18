@@ -75,7 +75,7 @@ class EmployeeController extends Controller
         $employee->name = $request->name;
         $employee->password = $request->password;
         $employee->role = $request->role;
-        $employee->profile=$path;
+        $employee->profile =$path;
         $employee->estartdate = now();
         $employee->created_at = now();
         $employee->updated_at = now();
@@ -92,5 +92,4 @@ class EmployeeController extends Controller
         $employee->truncate();
         return redirect('/employees');
     }
-
 }
